@@ -165,10 +165,25 @@ async function fetchWithProgress(url) {
 async function mergeFiles(parts) {
   console.log("Downloading parts:", parts.length);
 
-  const buffers = await Promise.all(
-    parts.map(part => fetchWithProgress(part))
-  );
+  const buffers = new Array(parts.length);
+  let next = 0;
 
+  async function run() {
+    while (next < parts.length) {
+      const i = next++;
+      for (let t = 1; ; t++) {
+        try {
+          buffers[i] = await fetchWithProgress(parts[i]);
+          break;
+        } catch (e) {
+          if (t === 5) throw e;
+          await new Promise(s => setTimeout(s, t * 2000));
+        }
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: 4 }, run));
   return new Blob(buffers);
 }
 
