@@ -244,7 +244,7 @@ function getParts(file, start, end) {
     }
 
     const buildUrl = "Build";
-    const wasmUrl = URL.createObjectURL(await mergeFiles(getParts("Build/w-pt.wasm.unityweb", 1, 1)));
+    const wasmUrl = URL.createObjectURL(await mergeFiles(getParts("Build/w-pt.wasm.unityweb", 1, 2)));
     const config = {
       dataUrl: buildUrl + "/w-pt.data.unityweb",
       frameworkUrl: buildUrl + "/w-pt.framework.js.unityweb",
